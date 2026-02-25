@@ -1,0 +1,499 @@
+/* Global Styles & Variables (WhatsApp Dark Mode Clone) */
+:root {
+    --bg-color: #0b141a;
+    /* Overall dark background */
+    --container-bg: #E4DCD4;
+    /* Chat background - usually overridden by pattern */
+    --header-bg: #202c33;
+    --input-bg: #202c33;
+    /* Footer bar */
+    --pill-bg: #2a3942;
+    /* Text Input Bubble */
+    --message-bg-in: #202c33;
+    --message-bg-out: #005c4b;
+    --text-primary: #e9edef;
+    --text-secondary: #8696a0;
+    /* Timestamps */
+    --accent-color: #00a884;
+    /* WhatsApp Green */
+    --accent-hover: #06cf9c;
+    --danger-color: #ef4444;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Helvetica, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Chat Container */
+.chat-container {
+    width: 100%;
+    max-width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-color);
+    position: relative;
+}
+
+@media (min-width: 768px) {
+    .chat-container {
+        max-width: 800px;
+        height: 95vh;
+        border-radius: 4px;
+        box-shadow: 0 17px 50px 0 rgba(11, 20, 26, .19), 0 12px 15px 0 rgba(11, 20, 26, .24);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+}
+
+/* Header */
+.chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background-color: var(--header-bg);
+    z-index: 10;
+    height: 60px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.ai-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #00a884;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+    margin-right: 15px;
+}
+
+.header-info h2 {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.header-info .status {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.lang-indicator {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+/* Messages Area */
+.messages-container {
+    flex: 1;
+    padding: 16px 5%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    /* Basic WhatsApp dark theme doodle map logic */
+    background-color: #0b141a;
+    background-image: url("https://static.whatsapp.net/rsrc.php/v3/yl/r/rG_Z7rG8gR.png");
+    /* The doodle background is a classic WA aesthetic. Using an open generic base64 or color fallback */
+    background-size: initial;
+    background-blend-mode: overlay;
+}
+
+.message {
+    display: flex;
+    flex-direction: column;
+    max-width: 85%;
+    margin-bottom: 12px;
+    position: relative;
+    /* Smooth intro animation */
+    animation: slideIn 0.2s ease-out forwards;
+}
+
+@media (min-width: 600px) {
+    .message {
+        max-width: 65%;
+    }
+}
+
+.message.user {
+    align-self: flex-end;
+}
+
+.message.assistant {
+    align-self: flex-start;
+}
+
+/* Bubble Design */
+.message-content {
+    padding: 6px 7px 8px 9px;
+    border-radius: 7.5px;
+    position: relative;
+    font-size: 14.5px;
+    line-height: 19px;
+    word-wrap: break-word;
+    box-shadow: 0 1px 0.5px rgba(11, 20, 26, .13);
+}
+
+.message.user .message-content {
+    background-color: var(--message-bg-out);
+    border-top-right-radius: 0;
+}
+
+.message.assistant .message-content {
+    background-color: var(--message-bg-in);
+    border-top-left-radius: 0;
+}
+
+/* WhatsApp Tails */
+.message-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 12px;
+    height: 12px;
+}
+
+.message.assistant .message-content::before {
+    left: -8px;
+    /* CSS Triangle */
+    background: radial-gradient(circle at top left, transparent 8px, var(--message-bg-in) 0) top left, radial-gradient(circle at top right, transparent 8px, #000 0) top right;
+    clip-path: polygon(100% 0, 0 0, 100% 100%);
+    background: var(--message-bg-in);
+}
+
+.message.user .message-content::before {
+    right: -8px;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    background: var(--message-bg-out);
+}
+
+/* Message Text & Time */
+.message-content p {
+    margin: 0;
+    padding-bottom: 15px;
+    /* space for timestamp */
+    white-space: pre-wrap;
+    /* keep breaks */
+}
+
+/* Override empty breaks */
+.message-content p:last-of-type {
+    padding-bottom: 10px;
+}
+
+.msg-time {
+    position: absolute;
+    bottom: 3px;
+    right: 7px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+/* Assistant Audio Player */
+.audio-player {
+    display: flex;
+    align-items: center;
+    margin-top: 5px;
+    margin-bottom: 12px;
+    /* Push timestamp below it */
+    min-width: 200px;
+}
+
+.audio-player audio {
+    height: 35px;
+    width: 100%;
+    outline: none;
+}
+
+/* WhatsApp Input Area */
+.chat-input-area {
+    padding: 10px 16px;
+    background-color: var(--input-bg);
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    z-index: 30;
+    min-height: 62px;
+}
+
+.input-pill {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background-color: var(--pill-bg);
+    border-radius: 20px;
+    padding: 0 12px;
+    min-height: 42px;
+}
+
+.input-icons-left {
+    display: flex;
+    gap: 8px;
+    margin-right: 8px;
+}
+
+.pill-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    transition: opacity 0.2s;
+}
+
+.pill-btn:hover {
+    opacity: 0.8;
+}
+
+#messageInput {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    padding: 10px 5px;
+    font-size: 15px;
+    outline: none;
+    min-height: 20px;
+}
+
+/* Right Action Circle Button */
+.action-circle-container {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 0px;
+    flex-shrink: 0;
+}
+
+.circle-btn {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: var(--accent-color);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+    transition: transform 0.1s;
+}
+
+.circle-btn:active {
+    transform: scale(0.95);
+}
+
+.hidden-btn {
+    display: none !important;
+}
+
+/* Recording UI Container (replaces Input Pill when active) */
+.recording-ui {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background-color: var(--pill-bg);
+    border-radius: 20px;
+    padding: 0 16px;
+    min-height: 42px;
+    justify-content: space-between;
+}
+
+.recording-ui.hidden {
+    display: none !important;
+}
+
+.recording-timer-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.danger-text {
+    color: var(--danger-color);
+}
+
+.recording-pulse {
+    width: 10px;
+    height: 10px;
+    background-color: var(--danger-color);
+    border-radius: 50%;
+    animation: pulseMic 1.2s infinite;
+}
+
+/* Custom Voice Message Audio Player */
+.custom-audio-player {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 240px;
+    max-width: 100%;
+    padding: 2px 0;
+    margin-bottom: 5px;
+    /* space for timestamp */
+}
+
+.play-pause-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.play-pause-btn svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+}
+
+.audio-track-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 4px;
+}
+
+/* Faux Waveform (range slider) */
+.audio-progress {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+}
+
+.audio-progress::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    cursor: pointer;
+}
+
+.audio-progress::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    cursor: pointer;
+    border: none;
+}
+
+.audio-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.audio-duration-text {
+    min-width: 30px;
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulseMic {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.8);
+        opacity: 0.8;
+    }
+}
+
+/* Typing Indicator Override */
+.typing-indicator {
+    display: inline-flex;
+    gap: 4px;
+    padding: 6px 0;
+}
+
+.typing-dot {
+    width: 5px;
+    height: 5px;
+    background-color: var(--text-secondary);
+    border-radius: 50%;
+    animation: typing 1.4s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes typing {
+
+    0%,
+    80%,
+    100% {
+        transform: scale(0.8);
+        opacity: 0.5;
+    }
+
+    40% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
